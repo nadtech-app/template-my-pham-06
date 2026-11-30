@@ -1,9 +1,2 @@
-export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-muted-foreground">
-        Clone target not yet built. Run <code className="font-mono text-foreground">/clone-website</code> to start.
-      </p>
-    </main>
-  );
-}
+import Link from 'next/link'; import home from '@/data/home.json'; import products from '@/data/products.json'; import posts from '@/data/posts.json';
+export default function Home(){return <div><div className="grid md:grid-cols-2">{home.sections[0]?.banners?.map((b)=><Link key={b.image} href={b.href}><img src={b.image} alt="" className="w-full"/></Link>)}</div>{home.sections.slice(1).map((s,i)=><section key={i} className="container py-12"><div className="mb-6 flex items-end justify-between"><h2 className="text-2xl font-bold">{s.title||'Khám phá sản phẩm'}</h2><Link className="text-sm text-[#f30]" href="/collections/all">Xem tất cả →</Link></div>{s.products?.length>0&&<div className="grid grid-cols-2 gap-4 md:grid-cols-4">{s.products.slice(0,8).map(p=><Link href={p.href} key={p.href} className="group"><img src={p.image} alt={p.title} className="aspect-square w-full object-cover"/><h3 className="mt-3 text-sm font-medium group-hover:text-[#f30]">{p.title}</h3><p className="mt-2 font-semibold text-[#f30]">{p.price}₫</p></Link>)}</div>}{s.images?.length>0&&!s.products?.length&&<div className="grid grid-cols-2 gap-4 md:grid-cols-4">{s.images.map(img=><img key={img} src={img} alt="" className="w-full"/>)}</div>}{(s.articles?.length??0)>0&&<div className="grid gap-5 md:grid-cols-3">{s.articles?.map(a=><Link href={a.href} key={a.href}><img src={a.image} alt="" className="mb-3 aspect-video w-full object-cover"/><h3 className="font-semibold">{a.title}</h3></Link>)}</div>}</section>)}<section className="bg-neutral-100 py-12 text-center"><h2 className="text-2xl font-bold">Nhận ưu đãi và coupon mới nhất!</h2><p className="mt-3">Đăng ký để nhận ngay coupon giảm 15%</p><form className="mx-auto mt-5 flex max-w-lg px-4"><input type="email" required placeholder="Địa chỉ email" className="min-w-0 flex-1 border bg-white px-4 py-3"/><button className="bg-black px-5 text-white">Đăng ký</button></form></section></div>}
